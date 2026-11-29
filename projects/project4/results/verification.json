@@ -1,0 +1,16 @@
+{
+  "verified_date": "2026-11-29",
+  "scope": "Q1-Q2 base work; Q3 deferred by user",
+  "test_command": "python -m unittest discover -s projects/project4/tests -v",
+  "tests_run": 8,
+  "tests_passed": 8,
+  "test_output": "test_event_returns_compound_not_add (test_analysis.AnalysisChecks.test_event_returns_compound_not_add) ... ok\ntest_five_year_closed_form (test_analysis.AnalysisChecks.test_five_year_closed_form) ... ok\ntest_invalid_rates_and_cashflows (test_analysis.AnalysisChecks.test_invalid_rates_and_cashflows) ... ok\ntest_later_cashflow_has_more_relative_rate_exposure (test_analysis.AnalysisChecks.test_later_cashflow_has_more_relative_rate_exposure) ... ok\ntest_positive_cashflows_decrease_with_rate (test_analysis.AnalysisChecks.test_positive_cashflows_decrease_with_rate) ... ok\ntest_rate_sensitivity_units (test_analysis.AnalysisChecks.test_rate_sensitivity_units) ... ok\ntest_time_zero_and_one_year_are_distinct (test_analysis.AnalysisChecks.test_time_zero_and_one_year_are_distinct) ... ok\ntest_zero_and_negative_rates (test_analysis.AnalysisChecks.test_zero_and_negative_rates) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.001s\n\nOK\n",
+  "pdf_pages": 5,
+  "numeric_text_checks": "passed",
+  "missing_glyphs": false,
+  "overfull_boxes": false,
+  "visual_review": "all pages checked; first page re-rendered after title compaction",
+  "pdf_sha256": "983e586d00fc447a8d5deb97ec9cb2acd823287074b9c08a8bee83eb56cfa718",
+  "python_version": "3.13.9",
+  "blackboard_submitted": false
+}

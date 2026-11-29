@@ -1,0 +1,74 @@
+{
+  "scope": "Q1 and Q2 complete as researched draft; Q3 personal episode deferred by user",
+  "event": {
+    "announcement_time": "2024-08-28T16:20:00-04:00",
+    "announcement_time_china": "2024-08-29T04:20:00+08:00",
+    "pre_announcement_close": 125.61,
+    "next_open": 121.36,
+    "next_close": 117.59,
+    "pre_announcement_day_return": -0.020966484801247187,
+    "close_to_next_open_return": -0.033834885757503375,
+    "next_open_to_close_return": -0.03106460118655241,
+    "close_to_next_close_return": -0.06384841971180633,
+    "next_day_return": 0.015137341610681254,
+    "interpretation": "Observed arithmetic; not a causal earnings effect or executable strategy return."
+  },
+  "discounting": [
+    {
+      "years": 1,
+      "pv_3pct": 97.08737864077669,
+      "pv_5pct": 95.23809523809524,
+      "change_amount": -1.8492834026814506,
+      "change_fraction": -0.01904761904761898,
+      "modified_duration_at_3pct": 0.970873786407767,
+      "linear_change_fraction": -0.01941747572815534
+    },
+    {
+      "years": 5,
+      "pv_3pct": 86.2608784384164,
+      "pv_5pct": 78.35261664684589,
+      "change_amount": -7.90826179157051,
+      "change_fraction": -0.09167842867744957,
+      "modified_duration_at_3pct": 4.854368932038835,
+      "linear_change_fraction": -0.0970873786407767
+    }
+  ],
+  "hypothetical_growth_and_rate": {
+    "old_cashflow": 100,
+    "new_cashflow": 105,
+    "years": 5,
+    "old_rate": 0.1,
+    "new_rate": 0.12,
+    "old_pv": 62.0921323059155,
+    "new_pv": 59.579819850452914,
+    "change_fraction": -0.04046104332647049
+  },
+  "hypothetical_expectation_revision": {
+    "old_expected_cashflow": 110,
+    "new_expected_cashflow": 105,
+    "years": 1,
+    "unchanged_rate": 0.05,
+    "value_change_fraction": -0.045454545454545414
+  },
+  "derivative_check": {
+    "cashflows": [
+      0.0,
+      10.0,
+      15.0,
+      20.0,
+      25.0,
+      100.0
+    ],
+    "rate": 0.08,
+    "step": 1e-05,
+    "analytic_per_unit_rate": -459.6332797463377,
+    "central_difference_per_unit_rate": -459.633279979954,
+    "absolute_error": 2.3361633338936372e-07
+  },
+  "data_sha256": "bc6cfeec37d1c15ab20888949f410dd3f4a2c1e8a80ee81e82d6706a162f47c4",
+  "runtime": {
+    "numpy": "2.3.5",
+    "numpy_financial": "1.0.0",
+    "matplotlib": "3.10.6"
+  }
+}

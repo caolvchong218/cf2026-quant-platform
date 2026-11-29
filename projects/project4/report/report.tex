@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,graphicx,xurl,enumitem,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setCJKmainfont[AutoFakeBold=true]{SimSun}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\setlist[itemize]{leftmargin=2em,itemsep=3pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=4pt,topsep=4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{CF2026 Project 4}\fancyhead[R]{Q1--Q2 基础工作稿}
+\fancyfoot[C]{\thepage}\setlength{\headheight}{14pt}
+\newcommand{\src}[1]{\textsuperscript{[#1]}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{我怎样理解股市？\\[5pt]\large 信息、预期与现金流折现}
+\author{胡博文\quad 12412408}
+\date{2026年11月29日}
+\begin{document}
+\begin{center}
+{\Large\bfseries 我怎样理解股市？}\\[4pt]
+信息、预期与现金流折现\\[7pt]
+胡博文\quad 12412408\qquad 2026年11月29日
+\end{center}
+\thispagestyle{fancy}
+\noindent\textbf{版本说明：}本稿完成第一、二问的资料分析、数学算例与程序核验。第三问按本人安排留待后续补充，本稿尚非整份项目终稿。
+
+\section*{Question 1：高增长财报之后，股价为什么反而下跌？}
+\subsection*{1. 先把现象与信息时点说清楚}
+本文选取美国市场NVIDIA（NASDAQ: NVDA）2024年8月28日发布2025财年第二季度业绩后的股价反应。该季度截至2024年7月28日，公司披露收入约300亿美元、同比增长122\%。这体现经营规模增长，却不自动意味着公告后价格会上涨。值得解释的是：次日收盘价从公告前的125.61美元降至117.59美元，跌幅约6.38\%。\src{1,3}
+
+原始新闻分发页标注首发时间为\textbf{8月28日16:20 ET}，即当日美东夏令时、北京时间8月29日04:20；常规收盘16:00在公告之前，电话会17:00在公告之后。\src{1} 因此，不能把8月28日相对前日的跌幅写成“看完这份财报后的反应”。
+
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+观测点（美东日期） & 价格（美元） & 相对基准 & 简单价格收益\\\midrule
+8月28日收盘 & 125.61 & 8月27日收盘128.30 & $-2.0966\%$\\
+8月29日开盘 & 121.36 & 8月28日收盘 & $-3.3835\%$\\
+8月29日收盘 & 117.59 & 8月29日开盘 & $-3.1065\%$\\
+8月29日收盘 & 117.59 & 8月28日收盘 & $-6.3848\%$\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent\small 数据：S3的历史开盘价与Close，非Adj Close，均为2024年6月拆股后的美元/股口径；仅做短窗口价格比较，不含交易费用。CSV保留四个交易日。\normalsize
+
+\begin{center}\includegraphics[width=.88\linewidth]{../results/event_window.png}\end{center}
+\noindent\small 图1：公告前后观测价格。盘后报道中的“跌约6\%”与次日常规收盘收益是不同口径，不能替换。\normalsize
+
+\clearpage
+\subsection*{2. 解释不能只看“比去年好”}
+一个可能解释是，定价关注的是\textbf{相对原先预期的变化}。同比增长回答“与去年相比怎样”，市场反应还取决于“公告让未来现金流和风险判断改变了多少”。公司公告给出的后续收入指引为325亿美元上下2\%，非GAAP毛利率指引为75.0\%上下50个基点。\src{1} 路透当时报道认为，投资者习惯了更大的超预期幅度；其报道也提到Blackwell量产时间的不确定性。\src{2}
+
+这里必须保留两个区别。首先，投资者不满意不等于财报数字低于分析师一致预期；该报道同时确认当期业绩超过预期。其次，分析师平均预测并不能完整代表已经反映在股价中的预期。以“股价跌了”倒推出“市场原本一定预期更高”，会使解释无法被检验。
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{.18\linewidth}YY}\toprule
+候选解释 & 可观察证据或对照 & 仍不能断言什么\\\midrule
+预期修正 & S2讨论超预期幅度与后续指引，S1提供实际披露 & 未取得公告前投资者预期的完整分布，不能把预期差精确换算成跌幅\\
+大盘共同冲击 & S4记录次日S\&P 500大致持平、道指约涨0.6\%，与NVDA跌逾6\%形成对照 & 指数权重和行业暴露不同，不能据此得到因果异常收益\\
+产品交付风险 & S2提及Blackwell量产安排，可能改变收入实现时间和风险判断 & 不能仅凭一篇评论确定这是唯一原因或量化其贡献\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{3. 当前判断、疑问和改变判断的条件}
+目前证据支持较窄的判断：\textbf{经营增长、信息超预期和短期股价上涨是三个不同命题}。本案例与“预期很高，随后增长路径或风险判断被重新评价”相容；同时，大盘当天并未出现与NVDA同幅的普跌，使“完全由市场共同下跌造成”这一简单解释不够充分。它仍然不是一次严格的因果识别。
+
+如果要继续检验，我会补充公告前的预期快照、同时间窗半导体同行收益和公告后预期修订，而非只挑选事后评论。以下证据会改变判断：若同暴露股票同期都出现相似跌幅，个股消息解释应减弱；若公告前已充分公开且市场已吸收有关交付信息，它就不能直接当作新增冲击；若预期没有下修而风险溢价或头寸平仓证据更强，应转向其他解释。
+
+另外，8月30日价格回升至119.37美元，相对29日约涨1.5137\%。\src{3} 这提醒我，选择一天还是数日会影响叙述。此处明确只解释公告附近的短窗口，不用后续反弹证明先前下跌“错误”，也不把一次事件推广为“好财报应当卖出”的策略。
+
+\clearpage
+\section*{Question 2：用数学的敏感性分析理解估值}
+\subsection*{1. 从课程中的折现到专业中的导数}
+我把计算金融中的现金流折现，与数学中的导数、Taylor展开联系起来。关注的问题是：\textbf{如果未来收益预期更好，为什么估值仍可能下降？} 仅强调增长会忽略获得现金流的时间，以及承担风险所要求的回报率。
+
+先作一个便于推导的假设：现金流在每年年末发生，用同一个年度有效折现率$k>-1$。以$c_t$表示一致口径下的预期股权现金流，则简化估值为
+\[
+ P(c,k)=\sum_{t=1}^{n}\frac{c_t}{(1+k)^t}.
+\]
+真实股权现金流有风险，$k$应与其风险和股权口径匹配，通常不是直接代入无风险利率；公司整体现金流的折现口径又不同。\src{5} 这里暂不拟合某家公司的$k$，也不把收入直接当作股东可取得的现金流。
+
+\subsection*{2. 一个可以直接复算的期限对照}
+假设未来只收到一笔100元，分别在1年后或5年后取得。将年有效折现率从3\%提高到5\%，计算$100/(1+k)^T$：
+\begin{center}\small
+\input{../results/discount_rows.tex}
+\end{center}
+同样的2个百分点利率变化，一年现金流现值下降约1.90\%，五年现金流下降约9.17\%。\textbf{现金流越晚实现，固定现金流对折现率的相对敏感度越大。} 本表中的100与利率均是教学假设，不是英伟达估值参数。
+
+\begin{center}\includegraphics[width=.90\linewidth]{../results/discount_sensitivity.png}\end{center}
+\noindent\small 图2：固定现金流、只变折现率的机制比较。曲线为精确离散复利计算，非市场价格拟合。\normalsize
+
+\clearpage
+\subsection*{3. 导数把“敏感”变成可度量的概念}
+固定$c_t$，有
+\[
+ \frac{\partial P}{\partial k}
+ =-\sum_{t=1}^{n}\frac{t c_t}{(1+k)^{t+1}},\qquad
+ D_{\mathrm{mod}}=-\frac{1}{P}\frac{\partial P}{\partial k}.
+\]
+若各期现金流非负且至少一项正，则$P>0$。令$w_t=c_t(1+k)^{-t}/P$，便有
+\[
+ D_{\mathrm{mod}}=\frac{\sum_t t w_t}{1+k},\qquad
+ \frac{\Delta P}{P}\approx-D_{\mathrm{mod}}\Delta k.
+\]
+这里$\Delta k$以小数计，2个百分点是0.02；导数是“利率增加1个绝对单位”的价格变化率，不能混成“增加1\%”的数值。
+
+单笔现金流时$D_{\mathrm{mod}}=T/(1+k)$。在3\%处使用一阶近似，一年与五年的现值变化约为$-1.9417\%$和$-9.7087\%$，分别与精确的$-1.9048\%$、$-9.1678\%$存在差异。一阶近似不是精确恒等式；正现金流下二阶导数为正，有限幅度变化还涉及凸性。
+
+如果$c_t$和$k$一起变化，局部一阶展开为
+\[
+ \Delta P\approx
+ \sum_t\frac{\Delta c_t}{(1+k)^t}
+ -P D_{\mathrm{mod}}\Delta k.
+\]
+\textbf{反例一（现金流改善但折现率也上升）：}五年后现金流预期由100提高到105，而$k$由10\%升至12\%，则
+\[
+ P_0=\frac{100}{1.10^5}=62.0921,\qquad
+ P_1=\frac{105}{1.12^5}=59.5798.
+\]
+未来现金流增加5\%，现值却下降约4.0461\%。这是数学反例，不是声称英伟达当时的资本成本上升了2个百分点。
+
+\textbf{反例二（水平增长但相对原预期下降）：}假设下一年现金流原先预期110，后来修正为105，折现率仍为5\%。即便105高于作为历史参照的100，估值相对旧预期仍下降$(105/110)-1=-4.5455\%$。这是不同的比较基准，不能把同比增长率直接代入股价收益。
+
+\subsection*{4. 适用范围与我形成的判断}
+这个方法使我把“公司增长快”进一步拆成现金流的大小、到达时间、原有预期和风险补偿。在第一问中它只能提供一种分析框架，不能唯一识别跌幅来源。实际公司有再投资、税收、资本结构、终值和不同时点的折现率；若现金流有正有负，前面的非负权重解释和单调性结论也需重新检查。局部导数不适合直接解释任意大的参数变化。
+
+\clearpage
+\section*{Question 3：按安排留待补充}
+本题要求回顾本学期一次模拟交易，并据此提出制度或信息服务改进。目前尚未填入个人经历。后续只需补充：当时想做什么、遇到的困难、影响了哪一步操作；再确定一项改进及其受益者、成本和可能的新问题。\textbf{没有将平台回测、合成数据或他人的交易写成个人操作。}
+
+\section*{计算与资料核验}
+\begin{itemize}
+ \item 数据：四行历史价格人工转录自S3。公告时点由S1新闻分发页核对；记录转载与检索日期，未把事后报道充作事前预期快照。
+ \item 实现：复用\texttt{numpy-financial 1.0.0}，第0项现金流对应$t=0$；一年后的100输入为$[0,100]$。\src{6} 输出包括事件窗口收益、折现表、图和完整精度JSON。
+ \item 实际检查：8项通过，覆盖时点约定、闭式折现、零/负利率、非法输入、导数单位与中心差分、正现金流单调性、分段收益复合、期限敏感度。
+ \item 独立导数核对：现金流$[0,10,15,20,25,100]$、$k=0.08$、中心差分步长$10^{-5}$；解析导数$-459.6332797463$，差分值$-459.6332799800$，绝对误差约$2.34\times10^{-7}$。
+ \item 资料整理、写作和代码使用AI辅助；本次不声称已经完成个人最终复核或第三问。来源与复算方法随报告公开。
+\end{itemize}
+
+\section*{参考资料}
+\begingroup\small\raggedright
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=8pt]
+ \item NVIDIA. \emph{NVIDIA Announces Financial Results for Second Quarter Fiscal 2025}. 2024-08-28 16:20 ET，公司一手公告。\url{https://www.globenewswire.com/news-release/2024/08/28/2937384/0/en/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2025.html}
+ \item Arsheeya Bajwa / Reuters. \emph{Nvidia fails to impress growth-hungry investors, shares fall}. 2024-08-28，更新2024-08-29。\url{https://www.investing.com/news/stock-market-news/nvidia-forecasts-thirdquarter-revenue-above-estimates-3591882}
+ \item Yahoo Finance. \emph{NVIDIA Corporation (NVDA) Stock Historical Prices \& Data}. 2024-08-27至2024-08-30历史行情；检索2026-11-29。\url{https://finance.yahoo.com/quote/NVDA/history/}
+ \item Reuters. \emph{Dow closes at record high, Nvidia falls after forecast}. 2024-08-29 18:38 EDT，MarketScreener转载。\url{https://www.marketscreener.com/quote/index/DOW-JONES-INDUSTRIAL-4945/news/Dow-closes-at-record-high-Nvidia-falls-after-forecast-47766513/}
+ \item Aswath Damodaran. \emph{Valuation: Approaches \& Discounted Cash Flow Models}. NYU Stern教学资料。\url{https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/approach.html}
+ \item NumPy developers. \emph{numpy\_financial.npv}. 官方文档及现成实现。\url{https://numpy.org/numpy-financial/latest/_api_stubs/numpy_financial.npv.html}
+\end{enumerate}
+\endgroup
+\end{document}
